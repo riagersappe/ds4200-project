@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Medicaid Prescription Trends | DS4200
+  </title>
+  <link href="style.css" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/vega@6">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@6.1.0">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@7">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7">
+  </script>
+ </head>
+ <body>
+  <header>
+   <nav>
+    <a class="brand" href="#overview">
+     <span>
+      Medicaid Prescription Research
+      <small>DS4200 / 2024 Drug Utilization Study</small>
+     </span>
+    </a>
+    <div aria-label="Website pages" class="main-tabs">
+     <a data-page="overview" href="#overview">
+      Introduction
+     </a>
+     <a data-page="analysis" href="#analysis">
+      Visualizations
+     </a>
+     <a data-page="findings" href="#findings">
+      Findings
+     </a>
+    </div>
+   </nav>
+  </header>
+  <main>
+   <section class="page" id="overview">
+    <section class="research-hero">
+     <div class="hero-main">
+      <p class="eyebrow">2024 Medicaid drug utilization study</p>
+      <h1>Two medications.<br/>Different patterns of use and spending.</h1>
+      <p class="intro">
+       An analysis of Alprazolam and Lorazepam across the United States,
+       exploring the relationship between prescription volume, geographic
+       variation and Medicaid reimbursement.
+      </p>
+      <button class="primary" data-go="analysis">
+       Begin analysis <span aria-hidden="true">→</span>
+      </button>
+     </div>
+     <aside class="study-profile">
+      <p class="eyebrow">Study profile</p>
+      <dl>
+       <dt>Medications</dt>
+       <dd><i class="blue"></i> Alprazolam</dd>
+       <dd><i class="purple"></i> Lorazepam</dd>
+       <dt>Study period</dt>
+       <dd>January – December 2024</dd>
+       <dt>Data source</dt>
+       <dd>
+        <a class="dataset-link" target="_blank" rel="noopener noreferrer"
+         href="https://data.medicaid.gov/dataset/61729e5a-7aa8-448c-8903-ba3e0cd0ea3c">
+         CMS Medicaid drug utilization data ↗
+        </a>
+       </dd>
+       <dt>Scope</dt>
+       <dd>Prescription counts and reimbursement</dd>
+      </dl>
+     </aside>
+    </section>
+    <div class="stats research-stats">
+     <div><strong>9,034</strong><span>Dataset records</span></div>
+     <div><strong>15</strong><span>Data attributes</span></div>
+     <div><strong>4</strong><span>Reporting quarters</span></div>
+     <div><strong>8</strong><span>Visualizations</span></div>
+    </div>
+    <section class="literature" aria-labelledby="literature-title">
+     <div class="literature-heading">
+      <p class="eyebrow">Research context / 01–02</p>
+      <h2 id="literature-title">Why spending and utilization matter</h2>
+      <p>Two studies frame our analysis of Medicaid prescription patterns.</p>
+     </div>
+     <div class="literature-grid">
+      <article class="reference-study">
+       <p class="reference-label">01 / KFF · March 2026</p>
+       <div class="reference-stat">46% <span>increase in net spending</span></div>
+       <div class="comparison" aria-label="Spending rose 46%; prescriptions rose 2%">
+        <div><span>Net spending</span><b>+46%</b></div>
+        <div class="meter"><i style="width:92%"></i></div>
+        <div><span>Prescription volume</span><b>+2%</b></div>
+        <div class="meter secondary"><i style="width:4%"></i></div>
+       </div>
+       <h3>Recent Trends in Medicaid Outpatient Prescription Drugs and Spending</h3>
+       <p>
+        Net outpatient drug spending rose from $31 billion in 2019 to
+        $46 billion in 2024, while prescription volume increased by only 2%.
+        High-cost specialty drugs and newer treatments, including GLP-1s,
+        help explain why spending can grow faster than utilization.
+       </p>
+       <a class="reference-link" target="_blank" rel="noopener noreferrer"
+        href="https://www.kff.org/medicaid/recent-trends-in-medicaid-outpatient-prescription-drugs-and-spending/">
+        Read KFF report <span aria-hidden="true">↗</span>
+       </a>
+      </article>
+      <article class="reference-study second-study">
+       <p class="reference-label">02 / Value in Health · May 2020</p>
+       <div class="reference-stat">3,001% <span>increase in prescriptions</span></div>
+       <div class="comparison" aria-label="Spending peaked at $2 billion in 2004 and fell to $755 million in 2018">
+        <div><span>2004 spending</span><b>$2 billion</b></div>
+        <div class="meter"><i style="width:100%"></i></div>
+        <div><span>2018 spending</span><b>$755 million</b></div>
+        <div class="meter secondary"><i style="width:37.75%"></i></div>
+       </div>
+       <h3>Drug Expenditure, Price, and Utilization in the U.S. Medicaid Program</h3>
+       <p>
+        SSRI and SNRI antidepressant prescriptions rose substantially between
+        1991 and 2018, yet spending fell after its 2004 peak. The shift toward
+        lower-cost generic alternatives helped reduce expenditures despite
+        increasing utilization.
+       </p>
+       <a class="reference-link" target="_blank" rel="noopener noreferrer"
+        href="https://www.valueinhealthjournal.com/article/S1098-3015(20)30825-1/fulltext">
+        Read study abstract <span aria-hidden="true">↗</span>
+       </a>
+      </article>
+     </div>
+     <div class="research-connection">
+      <p class="eyebrow">Connecting the research</p>
+      <p>
+       Both studies suggest that prescription volume alone cannot explain
+       changes in Medicaid spending. Our analysis explores whether similar
+       differences between utilization and reimbursement appear for Alprazolam
+       and Lorazepam. Unlike the cited antidepressant study, our analysis
+       focuses on two benzodiazepines during 2024.
+      </p>
+     </div>
+    </section>
+    <section class="research-body">
+     <div class="research-copy">
+      <p class="eyebrow">Background</p>
+      <h2>Understanding utilization and reimbursement</h2>
+      <p>
+       Alprazolam and Lorazepam are both benzodiazepines used in the treatment
+       of anxiety and other clinical conditions. Although they belong to the
+       same drug class, their reported prescription volumes and reimbursement
+       amounts may differ across states and throughout the year.
+      </p>
+      <p>
+       Prescription counts provide a measure of reported utilization, while
+       reimbursement amounts help us understand the financial implications of
+       that utilization. Comparing the two allows us to examine whether higher
+       spending is associated with more prescriptions or higher reimbursement
+       per prescription.
+      </p>
+      <p>
+       This study compares both medications across the four quarters of 2024,
+       moving from overall trends to state-level differences and then to the
+       relationship between prescription volume and spending.
+      </p>
+      <p class="eyebrow methods-label">Data and methodology</p>
+      <h2>About the dataset</h2>
+      <p>
+       Our cleaned CMS dataset contains 9,034 records and 15 attributes,
+       including state, quarter, medication name, National Drug Code (NDC),
+       utilization type, prescription count, units reimbursed and total
+       reimbursement. We standardize medication names and aggregate records
+       by medication, location and time period as appropriate for each chart.
+      </p>
+      <p>
+       Reimbursement per prescription is calculated by dividing total
+       reimbursement by the corresponding prescription count. The dataset
+       does not identify individual patients, clinical indications or
+       population-adjusted utilization. Enrollment and reporting differences
+       may influence comparisons across states.
+      </p>
+      <p>
+       <a class="dataset-link" target="_blank" rel="noopener noreferrer"
+        href="https://data.medicaid.gov/dataset/61729e5a-7aa8-448c-8903-ba3e0cd0ea3c">
+        View original CMS dataset ↗
+       </a>
+      </p>
+      <p class="note">
+       Data note: Maps and the heatmap focus on states and DC. Missing reports do not indicate zero but rather
+       lack of data.  
+      </p>
+     </div>
+     <aside class="research-outline">
+      <p class="eyebrow">Analysis framework</p>
+      <h2>Research questions</h2>
+      <div class="outline-item">
+       <span>01 / Visualizations 1–2</span>
+       <h3>Temporal patterns</h3>
+       <p>How do prescription volume and reimbursement change over time?</p>
+      </div>
+      <div class="outline-item">
+       <span>02 / Visualizations 3–5</span>
+       <h3>Geographic variation</h3>
+       <p>How does utilization differ across states and quarters?</p>
+      </div>
+      <div class="outline-item">
+       <span>03 / Visualizations 6–8</span>
+       <h3>Reimbursement patterns</h3>
+       <p>Does higher prescription volume explain higher reimbursement?</p>
+      </div>
+     </aside>
+    </section>
+    <section class="research-next">
+     <div>
+      <p class="eyebrow">Part one / Temporal patterns</p>
+      <h2>Start with quarterly prescription volume.</h2>
+     </div>
+     <button class="primary" data-go="analysis">
+      View first visualization <span aria-hidden="true">→</span>
+     </button>
+    </section>
+   </section>
+   <section class="page" hidden="" id="analysis">
+    <div class="story-head">
+     <p class="eyebrow" id="chapter">
+     </p>
+     <h2 id="story-question">
+     </h2>
+     <div class="story-status">
+      <span id="step-count">
+      </span>
+      <span id="step-type">
+      </span>
+     </div>
+     <div class="progress-track">
+      <div id="story-progress">
+      </div>
+     </div>
+     <div aria-label="Choose a visualization" class="step-tabs">
+     </div>
+    </div>
+    <article class="story-card" data-step="0" hidden="">
+     <div class="chart-heading">
+      <span>
+       Visualization 1 · Altair
+      </span>
+      <span>
+       Static
+      </span>
+     </div>
+     <h3>
+      Quarterly prescription volume
+     </h3>
+     <div class="chart" id="viz1">
+     </div>
+     <p class="takeaway">
+      <strong>
+       Takeaway
+      </strong>
+      The visualization showcases that alprazolam was prescribed significantly more
+      frequently than Lorazepam, with approximately twice as many Medicaid
+      prescriptions across all four quarters of 2024. Alprazolam experienced a slight
+      overall decline in prescription volume, while lorazepam experienced a slight
+      overall increase throughout the year. However, both medications maintained
+      relatively stable prescription volumes throughout the year, suggesting that
+      there is not much seasonal variation.
+     </p>
+    </article>
+    <article class="story-card" data-step="1" hidden="">
+     <div class="chart-heading">
+      <span>
+       Visualization 2 · Altair
+      </span>
+      <span>
+       Interactive
+      </span>
+     </div>
+     <h3>
+      Quarterly reimbursement
+     </h3>
+     <p class="hint">
+      Select a state using the dropdown and hover over points for exact amounts.
+     </p>
+     <div class="chart" id="viz2">
+     </div>
+     <p class="takeaway">
+      <strong>
+       Takeaway
+      </strong>
+      Total reimbursement for both Alprazolam and Lorazepam generally decreased
+      throughout 2024, although Lorazepam experienced a much steeper decline.
+      Lorazepam reimbursement decreased by approximately 61%, from $5.95 million in
+      the first quarter to $2.34 million in the fourth quarter, while Alprazolam
+      decreased by approximately 21%. Despite Lorazepam initially accounting for
+      higher reimbursement, Alprazolam surpassed it by the third quarter. These
+      differences suggest that the two medications follow different spending patterns
+      and highlight the importance of examining reimbursement alongside prescription
+      volume.
+     </p>
+    </article>
+    <article class="story-card" data-step="2" hidden="">
+     <div class="chart-heading">
+      <span>
+       Visualization 3 · Altair
+      </span>
+      <span>
+       Interactive
+      </span>
+     </div>
+     <h3>
+      Prescription volume by state
+     </h3>
+     <p class="hint">
+      Choose a medication and hover over states to see prescription counts.
+     </p>
+     <div class="chart" id="viz3">
+     </div>
+     <p class="takeaway">
+      <strong>
+       Takeaway
+      </strong>
+      Medicaid prescription volume varies significantly across states, with Alprazolam
+      generally having higher prescription volumes than Lorazepam. States such as
+      Pennsylvania, Ohio, Illinois, and Florida show particularly high Alprazolam
+      utilization, while Lorazepam prescription volumes are more evenly distributed
+      across reporting states. This highlights geographic differences in medication
+      use and suggests that the national preference for Alprazolam is not equally
+      reflected across all states. It is important to note that these differences may
+      also be influenced by state population sizes, Medicaid enrollment, and missing
+      data, rather than prescribing preferences alone.
+     </p>
+    </article>
+    <article class="story-card" data-step="3" hidden="">
+     <div class="chart-heading">
+      <span>
+       Visualization 4 · Altair
+      </span>
+      <span>
+       Interactive
+      </span>
+     </div>
+     <h3>
+      Medication composition by state
+     </h3>
+     <p class="hint">
+      Hover over a state to compare each medication's share of the two-drug total.
+     </p>
+     <div class="chart" id="viz8">
+     </div>
+     <p class="takeaway">
+      <strong>
+       Takeaway
+      </strong>
+      The relative use of Alprazolam and Lorazepam varies considerably across states.
+      Lorazepam accounts for a larger share of prescriptions in California, Oregon,
+      New York, and Tennessee, while Alprazolam accounts for a larger share in
+      Oklahoma, Louisiana, Mississippi, and New Jersey. States such as Colorado and
+      Arizona have a more balanced distribution between the two medications. These
+      findings suggest that neither medication consistently dominates nationwide and
+      that differences in medication utilization exist independently of overall
+      prescription volume. Further research could examine whether state Medicaid
+      policies or prescribing practices contribute to these differences.
+     </p>
+    </article>
+    <article class="story-card" data-step="4" hidden="">
+     <div class="chart-heading">
+      <span>
+       Visualization 5 · D3.js
+      </span>
+      <span>
+       Interactive
+      </span>
+     </div>
+     <h3>
+      State-by-quarter utilization heatmap
+     </h3>
+     <p class="hint">
+      Select a medication or both, then hover over a cell to view its prescription
+      total. Gray means no reported data.
+     </p>
+     <label for="medication">
+      Medication:
+     </label>
+     <select id="medication">
+      <option value="Both">
+       Both medications
+      </option>
+      <option>
+       Alprazolam
+      </option>
+      <option>
+       Lorazepam
+      </option>
+     </select>
+     <div id="heat-legend">
+     </div>
+     <div class="chart" id="heatmap">
+     </div>
+     <p class="takeaway">
+      <strong>
+       Takeaway
+      </strong>
+      Pennsylvania consistently shows the highest prescription volume for both
+      medications combined across all four quarters of 2024, followed by states such
+      as Ohio, Illinois, and Florida. Most states maintain relatively consistent
+      prescription volumes throughout the year, although North Carolina experiences an
+      increase in the third and fourth quarters, while Florida shows a gradual
+      decline. These findings suggest that geographic differences in prescription
+      volume are more noticeable than quarterly changes within individual states.
+      However, missing data for certain states and quarters limits our ability to
+      fully compare utilization patterns nationwide.
+     </p>
+    </article>
+    <article class="story-card" data-step="5" hidden="">
+     <div class="chart-heading">
+      <span>
+       Visualization 6 · Altair
+      </span>
+      <span>
+       Interactive
+      </span>
+     </div>
+     <h3>
+      Prescription volume vs. reimbursement
+     </h3>
+     <p class="hint">
+      Click a medication in the legend to filter; click again or clear the selection
+      to compare both.
+     </p>
+     <div class="chart" id="viz5">
+     </div>
+     <p class="takeaway">
+      <strong>
+       Takeaway
+      </strong>
+      There is generally a positive relationship between prescription volume and total
+      Medicaid reimbursement for both medications. However, Alprazolam follows a more
+      consistent linear trend, while Lorazepam shows greater variability in
+      reimbursement. Several Lorazepam data points have relatively low prescription
+      volumes but substantially higher reimbursement amounts. This suggests that
+      prescription volume alone does not fully explain differences in Medicaid
+      spending and that reimbursement per prescription may vary more for Lorazepam
+      than for Alprazolam.
+     </p>
+    </article>
+    <article class="story-card" data-step="6" hidden="">
+     <div class="chart-heading">
+      <span>
+       Visualization 7 · Tableau
+      </span>
+      <span>
+       Interactive
+      </span>
+     </div>
+     <h3>
+      Reimbursement per prescription by state
+     </h3>
+     <p class="hint">
+      Explore the Tableau map and hover over states for details.
+     </p>
+     <iframe data-src="charts/viz4.html"
+       title="Tableau reimbursement map">
+     </iframe>
+     <p class="takeaway">
+      <strong>
+       Takeaway
+      </strong>
+      Reimbursement per prescription varies considerably across states and
+      medications. Virginia, for example, reported an average reimbursement of $92.34
+      per Lorazepam prescription compared to just $9.03 for Alprazolam. New York and
+      California also reported relatively high reimbursement per Lorazepam
+      prescription, while Pennsylvania reported similar amounts for both medications.
+      These differences demonstrate that higher overall spending is not necessarily
+      driven by prescription volume alone, as reimbursement per prescription can vary
+      substantially depending on the medication and state.
+     </p>
+    </article>
+    <article class="story-card" data-step="7" hidden="">
+     <div class="chart-heading">
+      <span>
+       Visualization 8 · Altair
+      </span>
+      <span>
+       Static
+      </span>
+     </div>
+     <h3>
+      Distribution of reimbursement per prescription
+     </h3>
+     <div class="chart" id="viz6">
+     </div>
+     <p class="takeaway">
+      <strong>
+       Takeaway
+      </strong>
+      Both Alprazolam and Lorazepam have similar median reimbursement amounts per
+      prescription, with the middle 50% of states falling between approximately $4 and
+      $10. However, Lorazepam has more outliers and greater overall variability, with
+      reimbursement reaching approximately $92 per prescription in one state. In
+      comparison, Alprazolam has a more consistent reimbursement distribution across
+      states. This supports the findings from Visualization 6, suggesting that
+      Lorazepam has greater variability in reimbursement costs despite having similar
+      typical reimbursement amounts to Alprazolam.
+     </p>
+    </article>
+    <div class="story-nav">
+     <button class="secondary" id="previous">
+      ← Previous
+     </button>
+     <button class="primary" id="next">
+      Next visualization →
+     </button>
+    </div>
+   </section>
+   <section class="page conclusion" hidden="" id="findings">
+    <p class="eyebrow">
+     Conclusion
+    </p>
+    <h2>
+     What did we learn?
+    </h2>
+    <p>
+     Our analysis of Medicaid prescription and reimbursement trends for Alprazolam and Lorazepam in 2024 highlights the relationship
+     between medication utilization, geographic variation, and healthcare spending. Although Alprazolam generally had higher
+     prescription volumes, both medications maintained relatively stable utilization throughout the year. However, total
+     reimbursement decreased for both medications, with Lorazepam experiencing a considerably larger decline. We also
+     observed considerable geographic variation in prescription volumes and the relative use of the two medications.
+     Geographic differences in prescription volume were more noticeable than quarterly changes within individual states,
+     suggesting that location may be more closely associated with differences in medication utilization than the time of year.
+    </p>
+    <p>
+    One of the most notable findings from our analysis was that higher prescription volumes did not necessarily correspond
+     to proportionally higher reimbursement amounts. While both medications demonstrated a positive relationship between
+     prescription volume and total reimbursement, Lorazepam exhibited greater variability in reimbursement across states.
+     Despite having similar median reimbursement amounts per prescription, Lorazepam had more extreme outliers, with
+     reimbursement reaching approximately $92 per prescription in Virginia. These findings align with the studies discussed
+     in our introduction, which highlight how prescription volume and pharmaceutical spending do not always follow the
+     same trends. Our analysis extends this discussion to anti-anxiety medications and emphasizes the importance of examining
+     reimbursement per prescription alongside overall utilization.
+    </p>
+    <p>
+     While our analysis provides insight into Medicaid prescription and reimbursement patterns, there are several limitations.
+     Our dataset covers only one year, contains missing records, and does not account for differences in state population
+     sizes or Medicaid enrollment. Future research could incorporate multiple years of data, adjust prescription volumes
+     for Medicaid enrollment, and examine factors such as drug dosage, formulation, manufacturer, and state reimbursement
+     policies. Overall, our findings demonstrate that prescription volume alone is not sufficient to explain differences
+     in Medicaid pharmaceutical spending. Understanding the additional factors that influence medication utilization and
+     reimbursement could contribute to more informed decisions regarding healthcare expenditures and resource allocation.
+    </p>
+    <button class="secondary" data-go="analysis">
+     ← Revisit visualizations
+    </button>
+   </section>
+  </main>
+  <footer>
+   DS4200 · Information Presentation and Data Visualization · 2026
+  </footer>
+  <script src="charts/viz1.js">
+  </script>
+  <script src="charts/viz2.js">
+  </script>
+  <script src="charts/viz3.js">
+  </script>
+  <script src="charts/viz5.js">
+  </script>
+  <script src="charts/viz6.js">
+  </script>
+  <script src="charts/viz8.js">
+  </script>
+  <script src="heatmap.js">
+  </script>
+  <script src="script.js">
+  </script>
+  <script src="navigation.js">
+  </script>
+ </body>
+</html>
