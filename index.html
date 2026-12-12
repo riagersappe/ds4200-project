@@ -185,7 +185,7 @@
        </a>
       </p>
       <p class="note">
-       Data note: Maps and the heatmap focus on states and DC. Missing reports do not indicate zero but rather
+       Data note: Maps and the state ranking charts focus on states and DC. Missing reports do not indicate zero but rather
        lack of data.  
       </p>
      </div>
@@ -372,43 +372,64 @@
       </span>
      </div>
      <h3>
-      State-by-quarter utilization heatmap
+      State Rankings by Prescription Volume
      </h3>
      <p class="hint">
-      Select a medication or both, then hover over a cell to view its prescription
-      total. Gray means no reported data.
+      Select a medication and quarter to view the top five and bottom five
+      states by prescription volume. Hover over the bars to view exact
+      prescription counts. States with no reported data are excluded.
      </p>
      <label for="medication">
       Medication:
      </label>
      <select id="medication">
-      <option value="Both">
-       Both medications
-      </option>
-      <option>
+      <option value="Alprazolam">
        Alprazolam
       </option>
-      <option>
+      <option value="Lorazepam">
        Lorazepam
+      </option>
+     </select>
+     <label for="quarter">
+      Quarter:
+     </label>
+     <select id="quarter">
+      <option value="All">
+       All Quarters
+      </option>
+      <option value="1">
+       Q1
+      </option>
+      <option value="2">
+       Q2
+      </option>
+      <option value="3">
+       Q3
+      </option>
+      <option value="4">
+       Q4
       </option>
      </select>
      <div id="heat-legend">
      </div>
      <div class="chart" id="heatmap">
      </div>
+     <p class="hint">
+      The top and bottom rankings use separate horizontal scales.
+     </p>
      <p class="takeaway">
       <strong>
        Takeaway
       </strong>
-      Pennsylvania consistently shows the highest prescription volume for both
-      medications combined across all four quarters of 2024, followed by states such
-      as Ohio, Illinois, and Florida. Most states maintain relatively consistent
-      prescription volumes throughout the year, although North Carolina experiences an
-      increase in the third and fourth quarters, while Florida shows a gradual
-      decline. These findings suggest that geographic differences in prescription
-      volume are more noticeable than quarterly changes within individual states.
-      However, missing data for certain states and quarters limits our ability to
-      fully compare utilization patterns nationwide.
+      Comparing the top five and bottom five states highlights the considerable
+      differences in prescription volume across states. Selecting different
+      medications and quarters allows users to examine whether these rankings
+      remain consistent throughout 2024. This provides a better understanding
+      of geographic differences in medication utilization and how these patterns
+      may change over time. However, these rankings are based on total
+      prescription counts rather than population-adjusted rates, and missing
+      data for certain states and quarters limits our ability to fully compare
+      utilization patterns nationwide.
      </p>
     </article>
     <article class="story-card" data-step="5" hidden="">
@@ -529,7 +550,7 @@
      suggesting that location may be more closely associated with differences in medication utilization than the time of year.
     </p>
     <p>
-    One of the most notable findings from our analysis was that higher prescription volumes did not necessarily correspond
+     One of the most notable findings from our analysis was that higher prescription volumes did not necessarily correspond
      to proportionally higher reimbursement amounts. While both medications demonstrated a positive relationship between
      prescription volume and total reimbursement, Lorazepam exhibited greater variability in reimbursement across states.
      Despite having similar median reimbursement amounts per prescription, Lorazepam had more extreme outliers, with
@@ -567,7 +588,7 @@
   </script>
   <script src="charts/viz4.js?v=2">
   </script>
-  <script src="heatmap.js?v=2">
+  <script src="heatmap.js?v=3">
   </script>
   <script src="script.js?v=2">
   </script>
