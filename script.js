@@ -1,5 +1,5 @@
 // Embed the Altair charts exported from the group's notebooks.
-const charts = {1:spec1, 2:spec2, 3:spec3, 5:spec5, 6:spec6, 8:spec8};
+const charts = {1:spec1, 2:spec2, 3:spec3, 4:spec4, 6:spec6, 8:spec8};
 const loadedCharts = new Set();
 function loadChart(article) {
   // Load Tableau only after its visualization tab becomes visible.
