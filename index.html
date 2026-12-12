@@ -277,27 +277,33 @@
       </span>
      </div>
      <h3>
-      Quarterly reimbursement
+      Quarterly reimbursement trends and variability
      </h3>
      <p class="hint">
-      Select a state using the dropdown and hover over points for exact amounts.
+      Select a state from the dropdown or select "All locations" for an
+      overall comparison. Switch between total, Medicaid and non-Medicaid
+      reimbursement using the reimbursement type dropdown. Both charts
+      update based on the selected filters. Hover over points on the line
+      chart for exact reimbursement amounts. The boxplots below show the
+      median, spread and outliers within each quarter.
      </p>
      <div class="chart" id="viz2">
      </div>
      <p class="takeaway">
-      <strong>
-       Takeaway
-      </strong>
-      Total reimbursement for both Alprazolam and Lorazepam generally decreased
-      throughout 2024, although Lorazepam experienced a much steeper decline.
-      Lorazepam reimbursement decreased by approximately 61%, from $5.95 million in
-      the first quarter to $2.34 million in the fourth quarter, while Alprazolam
-      decreased by approximately 21%. Despite Lorazepam initially accounting for
-      higher reimbursement, Alprazolam surpassed it by the third quarter. These
-      differences suggest that the two medications follow different spending patterns
-      and highlight the importance of examining reimbursement alongside prescription
-      volume.
-     </p>
+      <strong>Takeaway</strong>
+      Total reimbursement for both Alprazolam and Lorazepam generally 
+      decreased throughout 2024, although Lorazepam experienced a much
+      steeper decline. Lorazepam reimbursement decreased by approximately
+      61%, from $5.95 million in the first quarter to $2.34 million in
+      the fourth quarter, while Alprazolam decreased by approximately 21%.
+      Despite Lorazepam initially accounting for higher reimbursement,
+      Alprazolam surpassed it by the third quarter. The boxplots underneath
+      the line chart highlight variation in reimbursement amounts within
+      each quarter, providing additional context beyond overall spending
+      totals. Comparing Medicaid and non-Medicaid reimbursement also helps
+      us better understand how spending patterns differ across reimbursement
+      categories.
+    </p>
     </article>
     <article class="story-card" data-step="2" hidden="">
      <div class="chart-heading">
@@ -478,7 +484,11 @@
       Reimbursement per prescription by state
      </h3>
      <p class="hint">
-      Explore the Tableau map and hover over states for details.
+      Select a medication from the dropdown menu and hover over individual
+      states to view reimbursement per prescription, total reimbursement 
+      and prescription volume. Darker shades represent higher reimbursement
+      per prescription, while unshaded states indicate unavailable data.
+      The color scale adjusts based on the selected medication.
      </p>
      <iframe data-src="charts/viz7.html"
        title="Tableau reimbursement map">
@@ -488,13 +498,16 @@
        Takeaway
       </strong>
       Reimbursement per prescription varies considerably across states and
-      medications. Virginia, for example, reported an average reimbursement of $92.34
-      per Lorazepam prescription compared to just $9.03 for Alprazolam. New York and
-      California also reported relatively high reimbursement per Lorazepam
-      prescription, while Pennsylvania reported similar amounts for both medications.
-      These differences demonstrate that higher overall spending is not necessarily
-      driven by prescription volume alone, as reimbursement per prescription can vary
-      substantially depending on the medication and state.
+      medications. Virginia, for example, reported an average reimbursement
+      of $92.34 per Lorazepam prescription compared to just $9.03 for
+      Alprazolam. New York and California also reported relatively high
+      reimbursement per Lorazepam prescription, while Pennsylvania reported
+      similar amounts for both medications. When compared with the
+      prescription utilization map in Visualization 3, these differences
+      help explain why states with higher prescription volumes do not
+      necessarily have higher reimbursement per prescription. Examining
+      both measures provides a better understanding of geographic
+      differences in overall spending.
      </p>
     </article>
     <article class="story-card" data-step="7" hidden="">
